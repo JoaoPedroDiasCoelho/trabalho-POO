@@ -19,7 +19,7 @@ class LojaDePets {
     
     public void listarAnimais() {
         if (animais.isEmpty()) {
-            System.out.println("Não há animais disponíveis para adoção no momento.");
+            System.out.println("Não tem animais para adoção no momento.");
             return;
         }
 
@@ -33,12 +33,17 @@ class LojaDePets {
     
     public void adotarAnimal(int i) throws AnimalException {
         if (i < 0 || i >= animais.size()) {
-            throw new AnimalException("Erro: Animal não encontrado. O índice fornecido é inválido.");
+            throw new AnimalException("Erro: Animal não encontrado");
         }
 
         AnimalDeEstimacao animalAdotado = animais.remove(i);
         System.out.println("\nParabéns! Você adotou o animal:");
         animalAdotado.imprimir();
     }
+
+	public String getNome() {
+		return this.nomeLoja;
+	}
+
 
 }
